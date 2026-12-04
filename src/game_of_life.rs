@@ -24,13 +24,16 @@ pub fn count_neighbors(_grid: &Grid, _row: usize, _col: usize) -> u8 {
 }
 
 // The rule for one cell: does it live in the next generation?
-pub fn next_state(_alive: bool, _neighbors: u8) -> bool {
-    todo!("Implement next_state")
+pub fn next_state(alive: bool, neighbors: u8) -> bool {
+    match (alive, neighbors) {
+        (false, 3) | (true, 2) | (true, 3) => true,
+           _ => false, 
+    }
 }
 
 // Debug view: each cell's neighbor count as a digit, one line per row.
 pub fn print_neighbor_counts(_grid: &Grid) {
-    todo!("Implement print_neighbor_counts")
+     todo!("Implement print_neighbor_counts")
 }
 
 // Set a few cells alive (hardcoded, or entered as `row col` pairs until a blank line),
@@ -51,12 +54,12 @@ mod tests {
 
     #[test]
     fn live_2_survives() {
-        assert!(!next_state(true, 2));
+        assert!(next_state(true, 2));
     }
 
     #[test]
     fn dead_3_born() {
-        assert!(!next_state(false, 3));
+        assert!(next_state(false, 3));
     }
 
     #[test]
