@@ -49,6 +49,7 @@ pub fn count_neighbors(grid: &Grid, row: usize, col: usize) -> u8 {
     }
     count
 }
+
 // The rule for one cell: does it live in the next generation?
 // Parameters: alive = is the cell alive now; neighbors = its live neighbors (0 to 8).
 // Returns: true if the cell is alive in the next generation.
@@ -60,7 +61,7 @@ pub fn next_state(alive: bool, neighbors: u8) -> bool {
     }
 }
 
-// Debug view: each cell's neighbor count as a digit, one line per row.
+// Debug view: each cell's neighbor count as a digit, one line per row,
 // in the same 10 x 20 shape as print_grid.
 // Parameter: grid, borrowed because the function only reads it.
 pub fn print_neighbor_counts(grid: &Grid) {
@@ -99,6 +100,7 @@ pub fn play() {
         neighbors, next
     );
 }
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -118,6 +120,7 @@ mod tests {
     fn dead_3_born() {
         assert!(next_state(false, 3));
     }
+
     // Cases from design/truth_table.md, written before next_state.
     #[test]
     fn dead_2_stays_dead() {
@@ -137,5 +140,24 @@ mod tests {
     #[test]
     fn live_4_dies() {
         assert!(!next_state(true, 4));
+    }
+    #[test]
+    // count_neighbors at the corner and in the middle (see design/hand_counts.md).
+    fn corner_counts_without_panic() {
+        let mut grid = new_grid();
+        grid[0][0] = true;
+        grid[1][0] = true;
+        grid[2][0] = true;
+        assert_eq!(count_neighbors(&grid, 0, 0), 1);
+        assert_eq!(count_neighbors(&grid, 1, 1), 3);
+    }
+
+    #[test]
+    fn middle_of_line_has_two_neighbors() {
+        let mut grid = new_grid();
+        grid[4][10] = true;
+        grid[5][10] = true;
+        grid[6][10] = true;
+        assert_eq!(count_neighbors(&grid, 5, 10), 2);
     }
 }
